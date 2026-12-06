@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+  /* Print settings */
+ .page {
+  size: A4;              /* Ensures A4 output */
+  margin: 1mm;           /* Very small margins */
+}
+
+/* Page container */
+.page {
+  width: 210mm;          /* A4 width */
+  min-height: 297mm;     /* A4 height */
+  margin: auto;          /* Center on screen */
+  background: white;
+  border: 1px solid black;
+  padding: 1mm;         /* Inner padding for content */
+  box-sizing: border-box;
+}
+
+/*  .page { width: 210mm; min-height: 297mm; padding: 20mm; margin: auto; background: white; }*/
+table {
+  border-collapse: collapse;   /* ensures single borders */
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+th {
+  border: 1px solid #000;      /* only cells have borders */
+  padding: 6px;
+  font-size: 10px;
+  vertical-align: top;
+}
+
+td {
+  border: 1px solid #000;      /* only cells have borders */
+  padding: 6px;
+  font-size: 10px;
+  vertical-align: top;
+}
+gd {
+  border: 1px solid #000;      /* only cells have borders */
+  padding: 6px;
+  font-size: 10px;
+  vertical-align: top;
+}
+/* Remove ALL borders from table and tr */
+table {
+  border: none !important;
+}
+tr {
+  border: none !important;
+}
+
+
+  input, textarea { width: 100%; border: none; font-size: 12px; }
+  
+  textarea { resize: none; }
+textarea.desc {
+    display: block;
+    width: 100%;             /* optional: full width of cell */
+    line-height: 1em;      /* controls text line spacing */
+    height: 1em;           /* force one line high */
+    min-height: 1em;       /* ensures default is one line */
+    overflow: hidden;        /* no scrollbars */
+    resize: none;            /* disable manual resize */
+    margin: 0;               /* remove gap around textarea */
+    padding: 0;              /* remove internal padding */
+    box-sizing: content-box; /* height is pure text height */
+    font-size: 12px;         /* consistent text size */
+  }
+
+  .section-title { text-align: center; font-weight: bold; margin: 10px 0; }
+  .right { text-align: right; }
+  .bold { font-weight: bold; }
+  button { margin: 5px; padding: 6px 12px; }
+  @media print {
+    input, textarea { border: none; }
+    button { display: none; }
+  }
+  .address-block pre{margin: 0; border: 1px solid #000; padding: 1px;font-size: 12px; border-right: none; line-height: 1.2;}
+  .address-block.ship-to {margin: 0; border: 1px solid #000; font-size: 10px; border-top: none; border-right: none;}
+  .address-block.buyer { margin: 0; font-size: 10px;border-bottom: none;border-left: none; border-right: none; height: 70px;}
+  
+.section-title {
+  display: flex;
+  justify-content: space-between; /* pushes left and right apart */
+  align-items: center;
+}
+
+.section-title .title {
+  flex: 1;
+  text-align: center; /* centers TAX INVOICE */
+  font-weight: bold;  /* makes it bold */
+}
+
+.section-title .note {
+  font-weight: normal; /* keeps ORIGINAL FOR RECIPIENT normal */
+}
+
+.tax-field {
+  display: inline-flex;      /* keeps input and % side by side */
+  align-items: center;
+}
+
+.tax-field input {
+  width: 40px;               /* adjust width */
+  text-align: right;
+  display: inline-block;     /* ensures it doesn’t break line */
+}
+
+.tax-field span {
+  margin-left: 4px;          /* small gap before % */
+}
+
+	
+</style>
+</head>
+<body>
+<div class="page">
+
+<h6 class="section-title">
+  <span class="title">TAX INVOICE</span>
+  <span class="note"><i>(ORIGINAL FOR RECIPIENT)</i></span>
+</h6>
+
+
+  <!-- Left-side vertical address section -->
+  <div style="width:60%; float:left;">
+    <div class="address-block">
+      <pre><b>SUNIRMAAN ENGINEERS</b>
+FD 10/1, SWAMIJI PALLY, JYANGRA, BAGUIATI, KOLKATA – 700059
+GSTIN : 19PKVPS8639G1ZS
+State Name – West Bengal, Code : 19</pre>
+    </div>
+    <div class="address-block ship-to">
+      Consignee (Ship To):<br>
+      <textarea rows="5" style="width:100%;">
+GSTIN/UIN : 
+State Name – West Bengal, Code : 19</textarea>
+    </div>
+    <div class="address-block buyer">
+      Buyer (Bill To):<br>
+      <textarea rows="5" style="width:100%;">
+GSTIN/UIN : 
+State Name – West Bengal, Code : 19</textarea>
+    </div>
+  </div>
+
+  <!-- Right-side invoice details -->
+  <div style="width:40%; float:right;">
+    <table>
+      <tr><td style="text-align:left;">Invoice No.: <input value="SUE/" style="text-align:left;"></td><td style="text-align:left;">Date: <input id="invoice-date" style="text-align:left;"></td></tr>
+      <tr><td style="text-align:left;">Delivery Note:</td>
+	  <td style="text-align:left;">Mode/Terms of Payment: </td></tr>
+      <tr><td style="text-align:left;">Reference No. & Date:<td style="text-align:left;">Other References: </tr>
+      <tr><td style="text-align:left;">Dispatch Doc No. <input style="text-align:left;"></td><td style="text-align:left;">Delivery Note Date: <input style="text-align:left;"></td></tr>
+      <tr><td style="text-align:left;">Dispatched Through: <textarea rows="4" style="width:100%;"></textarea></td><td style="text-align:left;">Destination: <textarea rows="4" style="width:100%;"> </textarea></td></tr>
+      <tr><td colspan="4" style="text-align:center;">Terms of Delivery: <textarea rows="1" style="width:100%;"></textarea></td></tr>
+    </table>
+  </div>
+
+  <div style="clear:both;"></div>
+
+  <!-- Items Table -->
+  <table id="itemsTable">
+  <thead>
+    <tr>
+      <th>SL NO</th>
+      <th style="width:30%;">Description of goods</th>
+      <th>HSN/SAC</th>
+      <th style="width:5%;">Qty</th>
+      <th style="width:8%;">Rate</th>
+      <th style="width:1%;">Disc.%</th>
+      <th style="width:1%;">Price (Rs)</th>
+      <th style="width:0%;">CGST %</th>
+      <th style="width:0%;">SGST %</th>
+      <th>Amount (Rs)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <!-- Use textarea for description -->
+      <td><textarea class="desc" >2/2" Upvc elbow</textarea></td>
+      <td><input value="3917"></td>
+      <td><input class="qty" value="6"></td>
+      <td><input class="rate" value="2088.50"></td>
+      <td><input class="discount" value="15.25"></td>
+      <td class="price"></td>
+      <td><input class="cgst" value="9"></td>
+      <td><input class="sgst" value="9"></td>
+      <td class="amount"></td>
+    </tr>
+  </tbody>
+</table>
+
+  <button onclick="addRow()">Add New Item</button>
+  <button onclick="removeRow()">To Remove Item put SL No</button> <input type="number" id="removeSlNo" style="width:150px;">
+  <!-- Totals -->
+
+<table>
+  <tr>
+    <td class="right bold">Taxable Amount</td>
+    <td class="right bold">CGST</td>
+    <td class="right bold">SGST</td>
+    <td class="right bold">Grand Total</td>
+	<td class="right bold">Round Off</td>
+  </tr>
+  <tr>
+    <td id="taxableAmt" class="right"></td>
+    <td id="cgstAmt" class="right"></td>
+    <td id="sgstAmt" class="right"></td>
+    <td id="grandTotal" class="right"></td>
+	<td id="roundOff" class="right"></td>
+  </tr>
+</table>
+
+
+  <p>Amount Chargeable in Words:<br><b> <span id="amountWords"></span></b></p>
+<p style="font-size: 12px; line-height: 1.2;">
+  <!-- Terms -->
+  <div style="float: right; width: 30%;font-size: 12px; text-align: left; border-left: 1px solid #ccc; padding-right: 15px;"> <b>Bank Details:</b><br> Bank Name: <span id="bankName">ABC Bank</span><br> Account No: <span id="accountNo">1234567890</span><br> IFSC Code: <span id="ifscCode">ABC12345</span><br> Branch: <span id="branchName">Kolkata</span><br> </div>
+  <b>Terms & Conditions:</b><br>  
+  1. Goods once sold will not be taken back.<br>
+  2. Interest @ 18% p.a. will be charged if the payment <br> <span style="margin-left: 18px;">is not made within the stipulated time.</span><br>
+  3. Subject to 'West Bengal' Jurisdiction only.<br>
+  
+<div style="text-align: right; font-size: 12px; padding-right: 20px;">
+  <div><b>E. & O.E</b><br>for SUNIRMAAN ENGINEERS</div>
+  <div style="margin-top: 30px;">Authorized Signatory</div>
+</div>
+
+  <button onclick="window.print()">Print Invoice</button>
+
+</div>
+<script>
+// Function to format date as DD-MMM-YYYY
+  function formatDate(date) {
+    const day = String(date.getDate()).padStart(2, '0');
+    const monthNames = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    const month = monthNames[date.getMonth()];
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
+  }
+
+  // Set current date in the input field
+  document.getElementById("invoice-date").value = formatDate(new Date());
+
+function calculateInvoice() {
+  let rows = document.querySelectorAll("#itemsTable tbody tr");
+  let taxableTotal = 0, cgstTotal = 0, sgstTotal = 0;
+
+  rows.forEach(row => {
+    let qty = parseFloat(row.querySelector(".qty")?.value || 0);
+    let rate = parseFloat(row.querySelector(".rate")?.value || 0);
+    let discount = parseFloat(row.querySelector(".discount")?.value || 0);
+    let cgstRate = parseFloat(row.querySelector(".cgst")?.value || 0);
+    let sgstRate = parseFloat(row.querySelector(".sgst")?.value || 0);
+
+    // Full precision calculation
+    let totalAmt = (qty * rate) - ((qty * rate) * 0.1525);
+    let price = totalAmt / 1.18;
+
+    // Display with 2 decimals, but keep raw values for totals
+    if (row.querySelector(".price")) row.querySelector(".price").textContent = price.toFixed(2);
+    if (row.querySelector(".amount")) row.querySelector(".amount").textContent = totalAmt.toFixed(2);
+
+    taxableTotal += price;
+    cgstTotal += (price * (cgstRate / 100));
+    sgstTotal += (price * (sgstRate / 100));
+  });
+
+  let grandTotal = taxableTotal + cgstTotal + sgstTotal;
+
+  // Round off calculation (keep precision until display)
+  let roundedTotal = Math.round(grandTotal);
+  let roundOff = roundedTotal - grandTotal;
+
+  // Display with 2 decimals
+  document.getElementById("taxableAmt").textContent = taxableTotal.toFixed(2);
+  document.getElementById("cgstAmt").textContent = cgstTotal.toFixed(2);
+  document.getElementById("sgstAmt").textContent = sgstTotal.toFixed(2);
+  document.getElementById("grandTotal").textContent = grandTotal.toFixed(2);
+  document.getElementById("amountWords").textContent = numberToWords(Math.round(grandTotal));
+  document.getElementById("roundOff").textContent = roundOff.toFixed(2);
+  document.getElementById("finalTotal").textContent = roundedTotal.toFixed(2);
+}
+
+
+
+function autoResizeTextarea(el) {
+  el.style.height = "auto";        // reset height
+  el.style.height = el.scrollHeight + "px"; // set to content height
+}
+
+// Attach to all description fields
+document.querySelectorAll("textarea.desc").forEach(textarea => {
+  textarea.addEventListener("input", () => autoResizeTextarea(textarea));
+  autoResizeTextarea(textarea); // initial sizing
+});
+
+function addRow() {
+  let table = document.querySelector("#itemsTable tbody");
+  let rowCount = table.rows.length + 1;
+  let row = table.insertRow();
+  row.innerHTML = `
+    <td>${rowCount}</td>
+    <td><textarea class="desc"></textarea></td>
+    <td><input></td>
+    <td><input class="qty"></td>
+    <td><input class="rate"></td>
+    <td><input class="discount" value="15.25"></td>
+    <td class="price"></td>
+    <td><input class="cgst" value="9"></td>
+    <td><input class="sgst" value="9"></td>
+    <td class="amount"></td>`;
+
+  // Attach listeners to new inputs for auto calculation
+  row.querySelectorAll("input").forEach(input => {
+    input.addEventListener("input", calculateInvoice);
+  });
+
+  // Attach auto‑resize to the new description textarea
+  let desc = row.querySelector(".desc");
+  desc.addEventListener("input", () => autoResizeTextarea(desc));
+  autoResizeTextarea(desc);
+}
+function removeRow() {
+  let slNo = parseInt(document.getElementById("removeSlNo").value);
+  if (!slNo) return;
+  let table = document.querySelector("#itemsTable tbody");
+  if (slNo > 0 && slNo <= table.rows.length) {
+    table.deleteRow(slNo - 1);
+    // Renumber rows
+    [...table.rows].forEach((row, idx) => {
+      row.cells[0].textContent = idx + 1;
+    });
+    calculateInvoice();
+  }
+}
+
+//--------------------------------------------------------------------------------------
+function numberToWords(num) {
+  const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+  const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+  const teens = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+
+  if (num === 0) return "Zero Rupees Only";
+
+  function convert_hundreds(n) {
+    let str = "";
+    if (n > 99) {
+      str += ones[Math.floor(n / 100)] + " Hundred";
+      n %= 100;
+      // Add "and" after Hundred if there is a remainder
+      if (n > 0) str += " and ";
+    }
+    
+    if (n > 19) {
+      str += tens[Math.floor(n / 10)] + " " + ones[n % 10];
+    } else if (n >= 10) {
+      str += teens[n - 10];
+    } else if (n > 0) {
+      str += ones[n];
+    }
+    return str.trim();
+  }
+
+  function convert_number(n) {
+    if (n === 0) return "";
+    let result = "";
+
+    if (n >= 10000000) { // Crore
+      result += convert_hundreds(Math.floor(n / 10000000)) + " Crore ";
+      n %= 10000000;
+    }
+    if (n >= 100000) { // Lakh
+      result += convert_hundreds(Math.floor(n / 100000)) + " Lakh ";
+      n %= 100000;
+    }
+    if (n >= 1000) { // Thousand
+      result += convert_hundreds(Math.floor(n / 1000)) + " Thousand ";
+      n %= 1000;
+    }
+    
+    // Final "and" for cases like "One Thousand and Seven"
+    if (n > 0 && n < 100 && result !== "") {
+        result += "and ";
+    }
+
+    result += convert_hundreds(n);
+    return result.trim();
+  }
+
+  let parts = Number(num).toFixed(2).split(".");
+  let integerPart = parseInt(parts[0], 10);
+  let decimalPart = parseInt(parts[1], 10);
+
+  let words = "";
+  if (integerPart > 0) {
+    words = convert_number(integerPart) + " Rupees";
+  }
+
+  if (decimalPart > 0) {
+    // Standard format: "Rupees and [Paise]"
+    let separator = (integerPart > 0) ? " and " : "";
+    words += separator + convert_hundreds(decimalPart) + " Paise";
+  }
+
+  return words.trim() + " Only";
+}
+
+
+//-----------------------------------------------------------------------------------
+// Attach listeners to first row inputs
+document.querySelectorAll("#itemsTable tbody tr input").forEach(input => {
+  input.addEventListener("input", calculateInvoice);
+});
+
+// Initial calculation
+calculateInvoice();
+</script>
+</body>
+</html>
