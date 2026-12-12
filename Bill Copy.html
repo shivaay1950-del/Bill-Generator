@@ -177,8 +177,56 @@
         }
 
         #itemsTable {
+            width: 100%;
             table-layout: fixed;
             margin-top: 0;
+        }
+
+        #itemsTable th:nth-child(1),
+        #itemsTable td:nth-child(1) {
+            width: 6%;
+        }
+
+        #itemsTable th:nth-child(2),
+        #itemsTable td:nth-child(2) {
+            width: 29%;
+        }
+
+        #itemsTable th:nth-child(3),
+        #itemsTable td:nth-child(3) {
+            width: 9%;
+        }
+
+        #itemsTable th:nth-child(4),
+        #itemsTable td:nth-child(4) {
+            width: 6%;
+        }
+
+        #itemsTable th:nth-child(5),
+        #itemsTable td:nth-child(5) {
+            width: 9%;
+        }
+
+        #itemsTable th:nth-child(6),
+        #itemsTable td:nth-child(6) {
+            width: 7%;
+        }
+
+        #itemsTable th:nth-child(7),
+        #itemsTable td:nth-child(7) {
+            width: 10%;
+        }
+
+        #itemsTable th:nth-child(8),
+        #itemsTable td:nth-child(8),
+        #itemsTable th:nth-child(9),
+        #itemsTable td:nth-child(9) {
+            width: 7%;
+        }
+
+        #itemsTable th:nth-child(10),
+        #itemsTable td:nth-child(10) {
+            width: 10%;
         }
 
         #itemsTable th {
@@ -188,6 +236,7 @@
             background: var(--navy);
             font-size: 9px;
             text-align: center;
+            white-space: nowrap;
         }
 
         #itemsTable th:first-child,
@@ -423,14 +472,14 @@ State Name – West Bengal, Code : 19</textarea>
             <thead>
                 <tr>
                     <th>SL NO</th>
-                    <th style="width:30%;">Description of goods</th>
+                    <th>Description of goods</th>
                     <th>HSN/SAC</th>
-                    <th style="width:5%;">Qty</th>
-                    <th style="width:8%;">Rate</th>
-                    <th style="width:1%;">Disc.%</th>
-                    <th style="width:1%;">Price (Rs)</th>
-                    <th style="width:0%;">CGST %</th>
-                    <th style="width:0%;">SGST %</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Disc.%</th>
+                    <th>Price (Rs)</th>
+                    <th>CGST %</th>
+                    <th>SGST %</th>
                     <th>Amount (Rs)</th>
                 </tr>
             </thead>
